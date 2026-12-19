@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — Simple Components Wiki</title>
+  <meta name="description" content="Simple Components Wiki — documentation for the Simple Components Fabric mod, which brings Minecraft 26.3's simplified item component syntax to /give on Minecraft 1.20.1.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/simplecomponents-icon.png" alt="" width="30" height="30">
+        <span>Simple Components Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html" class="active">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="syntax.html">Syntax</a>
+          <a href="examples.html">Examples</a>
+          <a href="errors.html">Errors &amp; Limitations</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Simple Components Wiki</h1>
+        <p>Minecraft 26.3's simplified item component syntax for <code>/give</code> on Fabric for Minecraft 1.20.1.</p>
+      </header>
+
+      <article class="article">
+        <p>
+          <strong>Simple Components</strong> is a Fabric mod for <strong>Minecraft 1.20.1</strong> that backports Minecraft 26.3's
+          simplified item component syntax to the <code>/give</code> command. Instead of long legacy NBT, you can set item
+          properties directly in square brackets:
+        </p>
+
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]</code></pre>
+        </div>
+
+        <p>The classic 1.20.1 syntax keeps working too:</p>
+
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5}]}</code></pre>
+        </div>
+
+        <div class="note">
+          <p><strong>Requirements at a glance:</strong> Minecraft 1.20.1, Fabric Loader 0.16.14, Fabric API <code>0.92.13+1.20.1</code>, Java 17+, and the Simple Components jar. In multiplayer, install it on <strong>both the client and the server</strong>.</p>
+        </div>
+
+        <h2>Wiki pages</h2>
+        <ul class="page-list">
+          <li><a href="installation.html">Installation</a> — <span>requirements, how to install on client and server, and building from source.</span></li>
+          <li><a href="syntax.html">Syntax</a> — <span>command format, rules, and the full list of supported components.</span></li>
+          <li><a href="examples.html">Examples</a> — <span>ready-to-use <code>/give</code> commands for common items.</span></li>
+          <li><a href="errors.html">Errors &amp; Limitations</a> — <span>unsupported 26.3 components, parsing quirks, and known limits.</span></li>
+          <li><a href="faq.html">FAQ</a> — <span>short answers about multiplayer, legacy syntax, and behavior.</span></li>
+        </ul>
+
+        <h2>Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Minecraft</th>
+                <th>Fabric Loader</th>
+                <th>Fabric API</th>
+                <th>Java</th>
+                <th>Source folder</th>
+                <th>Jar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1.20.1</td>
+                <td>0.16.14</td>
+                <td><code>0.92.13+1.20.1</code></td>
+                <td>17+</td>
+                <td><code>components-1.20.1/</code></td>
+                <td><code>simplecomponents-1.0.0.jar</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note warn">
+          <p><strong>Replaces vanilla <code>/give</code>:</strong> the mod registers its own <code>/give</code> command so it can accept the new syntax. Stack splitting, inventory insertion, dropping on the ground, and feedback match vanilla 1.20.1, but other mods that modify <code>/give</code> may conflict with it.</p>
+        </div>
+
+        <h2>Quick example</h2>
+        <p>Give yourself an unbreakable sword with a custom name:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[unbreakable={}, custom_name={text:"Excalibur", color:"gold", italic:false}]</code></pre>
+        </div>
+        <p>See <a href="syntax.html">Syntax</a> for every supported component and <a href="examples.html">Examples</a> for more commands.</p>
+
+        <h2>Supported components</h2>
+        <p>
+          Simple Components supports 14 components: <code>max_stack_size</code>, <code>max_damage</code>, <code>damage</code>,
+          <code>unbreakable</code>, <code>enchantments</code>, <code>stored_enchantments</code>, <code>custom_name</code>,
+          <code>item_name</code>, <code>lore</code>, <code>rarity</code>, <code>repair_cost</code>, <code>custom_data</code>,
+          <code>enchantment_glint_override</code>, and <code>dyed_color</code>. Other 26.3 components are not backported; see
+          <a href="errors.html#unsupported-components">Errors &amp; Limitations</a>.
+        </p>
+
+        <footer class="page-footer">
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>

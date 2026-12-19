@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntax — Simple Components Wiki</title>
+  <meta name="description" content="Simple Components command format, rules, and the full list of supported item components.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/simplecomponents-icon.png" alt="" width="30" height="30">
+        <span>Simple Components Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="syntax.html" class="active">Syntax</a>
+          <a href="examples.html">Examples</a>
+          <a href="errors.html">Errors &amp; Limitations</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Syntax</h1>
+        <p>Command format, rules, and all supported components.</p>
+      </header>
+
+      <article class="article">
+        <h2>Command format</h2>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give &lt;targets&gt; &lt;item&gt;[&lt;component&gt;=&lt;value&gt;, ...] [&lt;count&gt;]</code></pre>
+        </div>
+
+        <h2>Rules</h2>
+        <ul>
+          <li>Components go inside <code>[...]</code>, separated by commas. Whitespace is allowed.</li>
+          <li><code>component=value</code> sets a component; <code>!component</code> removes it.</li>
+          <li>Each component can be used only <strong>once</strong> per command. Using <code>component=...</code> and <code>!component</code> together for the same component is rejected.</li>
+          <li>Values use 26.3-style flexible SNBT: both <code>:</code> and <code>=</code> work as map separators, and unquoted strings such as <code>unbreaking</code>, <code>epic</code>, or <code>true</code> are accepted.</li>
+          <li>Legacy <code>{NBT}</code> may be placed before <code>[...]</code>; components are applied on top of it.</li>
+          <li>The <code>minecraft:</code> prefix is optional for component names: <code>minecraft:max_stack_size</code> equals <code>max_stack_size</code>.</li>
+          <li>Tab completion suggests item IDs, component names, and values for <code>rarity</code>, <code>unbreakable</code>, and <code>enchantment_glint_override</code>.</li>
+        </ul>
+
+        <div class="note">
+          <p><strong>Example:</strong> <code>/give @s diamond_sword[max_stack_size=99, !max_damage]</code> — a stackable sword. Removing damageability first is required before raising the stack size above 1.</p>
+        </div>
+
+        <h2>Supported components</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Values</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>max_stack_size</code></td>
+                <td><code>1</code>–<code>99</code></td>
+                <td>Cannot be greater than 1 on a damageable item; use <code>!max_damage</code> first. <code>!max_stack_size</code> forces 1.</td>
+              </tr>
+              <tr>
+                <td><code>max_damage</code></td>
+                <td><code>&gt;= 1</code></td>
+                <td>Maximum durability. <code>!max_damage</code> removes damageability.</td>
+              </tr>
+              <tr>
+                <td><code>damage</code></td>
+                <td><code>&gt;= 0</code></td>
+                <td>Must be less than <code>max_damage</code>. <code>!damage</code> resets to 0.</td>
+              </tr>
+              <tr>
+                <td><code>unbreakable</code></td>
+                <td><code>{}</code>, <code>true</code>, <code>false</code></td>
+                <td><code>{}</code> means <code>true</code>. <code>false</code> or <code>!unbreakable</code> removes it.</td>
+              </tr>
+              <tr>
+                <td><code>enchantments</code></td>
+                <td><code>{unbreaking=3, sharpness:5}</code> or <code>{levels:{...}, show_in_tooltip:...}</code></td>
+                <td>Levels 1–255. Namespaced or short names; unknown enchantments are rejected. <code>show_in_tooltip</code> is accepted but not applied on 1.20.1. <code>!enchantments</code> clears it.</td>
+              </tr>
+              <tr>
+                <td><code>stored_enchantments</code></td>
+                <td>Same as <code>enchantments</code></td>
+                <td>Stored enchantments (<code>StoredEnchantments</code>), e.g. for enchanted books. <code>!stored_enchantments</code> clears it.</td>
+              </tr>
+              <tr>
+                <td><code>custom_name</code></td>
+                <td><code>"Excalibur"</code> or <code>{text:"Excalibur", color:"gold", italic:false}</code></td>
+                <td>Stored as <code>display.Name</code>. <code>!custom_name</code> removes it.</td>
+              </tr>
+              <tr>
+                <td><code>item_name</code></td>
+                <td>Text component</td>
+                <td>Name shown when there is no <code>custom_name</code>. <code>!item_name</code> removes it.</td>
+              </tr>
+              <tr>
+                <td><code>lore</code></td>
+                <td>List of text components: <code>["Line 1", {text:"Line 2", color:"gold"}]</code></td>
+                <td>Stored as <code>display.Lore</code>. <code>!lore</code> clears it.</td>
+              </tr>
+              <tr>
+                <td><code>rarity</code></td>
+                <td><code>common</code>, <code>uncommon</code>, <code>rare</code>, <code>epic</code></td>
+                <td>Item rarity. <code>!rarity</code> forces <code>common</code>.</td>
+              </tr>
+              <tr>
+                <td><code>repair_cost</code></td>
+                <td><code>&gt;= 0</code></td>
+                <td>Anvil repair cost (<code>RepairCost</code>). <code>!repair_cost</code> clears it.</td>
+              </tr>
+              <tr>
+                <td><code>custom_data</code></td>
+                <td>Compound: <code>{foo:1, bar:"baz", list:[1,2]}</code></td>
+                <td>Merges keys into the item's root NBT. <code>!custom_data</code> removes keys added by <code>custom_data</code> in the same component list.</td>
+              </tr>
+              <tr>
+                <td><code>enchantment_glint_override</code></td>
+                <td><code>true</code> / <code>false</code></td>
+                <td>Forces the enchantment glint on or off. <code>!enchantment_glint_override</code> removes it.</td>
+              </tr>
+              <tr>
+                <td><code>dyed_color</code></td>
+                <td><code>0</code>–<code>16777215</code> or <code>{rgb:16711680}</code></td>
+                <td>Leather armor color (<code>display.color</code>). <code>!dyed_color</code> removes it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Value tips</h2>
+        <ul>
+          <li><strong>Enchantment names:</strong> short names (<code>sharpness</code>) and namespaced IDs (<code>minecraft:sharpness</code>) both work. Unknown enchantments are rejected.</li>
+          <li><strong>Enchantment levels:</strong> 1–255 only.</li>
+          <li><strong>Mapping syntax:</strong> <code>{unbreaking=3, sharpness:5}</code> and the 26.3-style <code>{levels:{minecraft:sharpness=3}, show_in_tooltip:false}</code> are both accepted.</li>
+          <li><strong>Text components:</strong> plain strings or JSON-style objects such as <code>{text:"...", color:"gold", italic:false}</code>.</li>
+          <li><strong>Colons in unquoted values:</strong> a <code>:</code> can be ambiguous. Quote namespaced values or use them as keys; see <a href="errors.html#colon-ambiguity">Errors &amp; Limitations</a>.</li>
+        </ul>
+
+        <h2>Related pages</h2>
+        <ul>
+          <li><a href="examples.html">Examples</a> — ready-to-use commands.</li>
+          <li><a href="errors.html">Errors &amp; Limitations</a> — unsupported 26.3 components and known limits.</li>
+          <li><a href="faq.html">FAQ</a> — multiplayer, legacy syntax, and behavior questions.</li>
+        </ul>
+
+        <footer class="page-footer">
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>

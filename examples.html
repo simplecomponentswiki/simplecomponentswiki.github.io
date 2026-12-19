@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples — Simple Components Wiki</title>
+  <meta name="description" content="Ready-to-use Simple Components /give command examples for Minecraft 1.20.1.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/simplecomponents-icon.png" alt="" width="30" height="30">
+        <span>Simple Components Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="syntax.html">Syntax</a>
+          <a href="examples.html" class="active">Examples</a>
+          <a href="errors.html">Errors &amp; Limitations</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Examples</h1>
+        <p>Copy-ready <code>/give</code> commands using 26.3-style item components on 1.20.1.</p>
+      </header>
+
+      <article class="article">
+        <div class="note">
+          <p>All examples give the item to yourself (<code>@s</code>). Replace <code>@s</code> with a player name or selector to give it to someone else, and add a count after the components, for example <code>/give @s diamond_sword[unbreakable={}] 2</code> if the item can stack.</p>
+        </div>
+
+        <h2>Stack size and durability</h2>
+        <p>99-stack totem with Unbreaking III:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]</code></pre>
+        </div>
+
+        <p>Stackable sword — remove damageability first:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[max_stack_size=99, !max_damage]</code></pre>
+        </div>
+
+        <p>Custom durability, damage and repair cost:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_pickaxe[max_damage=5000, damage=10, enchantments={sharpness=5}, repair_cost=3]</code></pre>
+        </div>
+
+        <h2>Unbreakable items and names</h2>
+        <p>Unbreakable sword with a custom name:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[unbreakable={}, custom_name={text:"Excalibur", color:"gold", italic:false}]</code></pre>
+        </div>
+
+        <p>Plain string custom name:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s iron_pickaxe[custom_name="Miner"]</code></pre>
+        </div>
+
+        <p>Remove a custom name:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[!custom_name]</code></pre>
+        </div>
+
+        <h2>Enchantments</h2>
+        <p>Short names with <code>=</code>:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[enchantments={sharpness=5, unbreaking=3}]</code></pre>
+        </div>
+
+        <p>26.3-style <code>{levels:{...}}</code> format with namespaced enchantment:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[enchantments={levels:{minecraft:sharpness=3}, show_in_tooltip:false}]</code></pre>
+        </div>
+
+        <p>Enchanted book with stored enchantments:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s enchanted_book[stored_enchantments={mending=1}]</code></pre>
+        </div>
+
+        <p>Clear enchantments:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[!enchantments]</code></pre>
+        </div>
+
+        <h2>Rarity, lore, and glint</h2>
+        <p>Epic rarity and lore:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s golden_apple[rarity=epic, lore=["Sweet", {text:"and sour", color:"gold"}]]</code></pre>
+        </div>
+
+        <p>Force the enchantment glint on a plain item:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s stick[enchantment_glint_override=true]</code></pre>
+        </div>
+
+        <p>Force the glint off:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[enchantments={sharpness=5}, enchantment_glint_override=false]</code></pre>
+        </div>
+
+        <p>Force rarity to <code>common</code>:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s golden_apple[!rarity]</code></pre>
+        </div>
+
+        <h2>Leather armor color</h2>
+        <p>Red leather chestplate using <code>{rgb:...}</code>:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s leather_chestplate[dyed_color={rgb:16711680}]</code></pre>
+        </div>
+
+        <p>Blue leather chestplate using a decimal color value:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s leather_chestplate[dyed_color=255]</code></pre>
+        </div>
+
+        <h2>Custom NBT data</h2>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s stick[custom_data={foo:1, bar:"baz", tags:[1,2,3]}]</code></pre>
+        </div>
+
+        <h2>Legacy 1.20.1 syntax</h2>
+        <p>The old NBT syntax still works, and components can be combined with it (components are applied on top):</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5}]}</code></pre>
+        </div>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword{display:{Name:'{"text":"Old Name"}'}}[unbreakable={}]</code></pre>
+        </div>
+
+        <h2>Related pages</h2>
+        <ul>
+          <li><a href="syntax.html">Syntax</a> — command format, rules, and the full component table.</li>
+          <li><a href="errors.html">Errors &amp; Limitations</a> — if an example does not behave as expected.</li>
+          <li><a href="faq.html">FAQ</a> — multiplayer and compatibility questions.</li>
+        </ul>
+
+        <footer class="page-footer">
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>

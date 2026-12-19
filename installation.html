@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation — Simple Components Wiki</title>
+  <meta name="description" content="How to install Simple Components on Minecraft 1.20.1 (Fabric), including multiplayer setup and building from source.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/simplecomponents-icon.png" alt="" width="30" height="30">
+        <span>Simple Components Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html" class="active">Installation</a>
+          <a href="syntax.html">Syntax</a>
+          <a href="examples.html">Examples</a>
+          <a href="errors.html">Errors &amp; Limitations</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Installation</h1>
+        <p>Set up Simple Components on Minecraft 1.20.1 with Fabric.</p>
+      </header>
+
+      <article class="article">
+        <h2>Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Minecraft</th>
+                <th>Fabric Loader</th>
+                <th>Fabric API</th>
+                <th>Java</th>
+                <th>Jar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1.20.1</td>
+                <td>0.16.14</td>
+                <td><code>0.92.13+1.20.1</code></td>
+                <td>17+</td>
+                <td><code>simplecomponents-1.0.0.jar</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Install steps</h2>
+        <ol class="steps">
+          <li>Install <strong>Fabric Loader 0.16.14</strong> for Minecraft 1.20.1.</li>
+          <li>Download <strong>Fabric API <code>0.92.13+1.20.1</code></strong> and put it in <code>.minecraft/mods</code>.</li>
+          <li>Build the jar from <code>components-1.20.1/</code> (or download a release), then put <code>simplecomponents-1.0.0.jar</code> in <code>.minecraft/mods</code>.</li>
+          <li>Launch the game and run a <code>/give</code> command from the <a href="examples.html">Examples</a> page.</li>
+        </ol>
+
+        <div class="note">
+          <p><strong>Singleplayer:</strong> putting <code>simplecomponents-1.0.0.jar</code> in your <code>mods</code> folder is enough; the integrated server loads the same mods as the client.</p>
+        </div>
+
+        <div class="note warn">
+          <p><strong>Multiplayer:</strong> install the mod on <strong>both the client and the server</strong>. The client registers the custom argument type and suggestions; the server executes the command. If only one side has it, tab completion or the command itself will not work correctly.</p>
+        </div>
+
+        <h2>Building from source</h2>
+        <p>Run the Gradle wrapper inside the <code>components-1.20.1</code> folder:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>cd components-1.20.1
+./gradlew.bat build
+# Output: build/libs/simplecomponents-1.0.0.jar</code></pre>
+        </div>
+        <p>Building needs Java 17+ as the Gradle JVM and internet access on the first build to download Minecraft and dependencies.</p>
+
+        <h2>Compatibility</h2>
+        <ul>
+          <li><strong>Minecraft 1.20.1 only.</strong> There is no build for other Minecraft versions.</li>
+          <li>Simple Components uses the mod id <code>simplecomponents</code>, so it can share a 1.20.1 <code>mods</code> folder with other mods that use different ids.</li>
+          <li>It replaces the vanilla <code>/give</code> command, so other mods that also modify <code>/give</code> may conflict with it. See <a href="errors.html#give-replacement">Errors &amp; Limitations</a>.</li>
+        </ul>
+
+        <h2>After installing</h2>
+        <p>Read <a href="syntax.html">Syntax</a> for the command format and supported components, or jump straight to <a href="examples.html">Examples</a>. If a command is rejected, check <a href="errors.html">Errors &amp; Limitations</a>.</p>
+
+        <footer class="page-footer">
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>

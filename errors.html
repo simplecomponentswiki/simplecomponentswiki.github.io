@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors &amp; Limitations — Simple Components Wiki</title>
+  <meta name="description" content="Common Simple Components errors, unsupported 26.3 components, parsing quirks, and known limitations on Minecraft 1.20.1.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/simplecomponents-icon.png" alt="" width="30" height="30">
+        <span>Simple Components Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="syntax.html">Syntax</a>
+          <a href="examples.html">Examples</a>
+          <a href="errors.html" class="active">Errors &amp; Limitations</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Errors &amp; Limitations</h1>
+        <p>Why a command is rejected or an item behaves differently, and what is not supported.</p>
+      </header>
+
+      <article class="article">
+        <h2>Quick lookup</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Likely cause</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Component is marked unknown or rejected</td>
+                <td>Not every 26.3 component is backported, or the name is misspelled</td>
+                <td>Check the <a href="syntax.html">supported components</a> list. See <a href="#unsupported-components">Unsupported components</a>.</td>
+              </tr>
+              <tr>
+                <td>Command rejected because a component appears twice</td>
+                <td><code>component=...</code> and <code>!component</code> used together for the same component</td>
+                <td>Use each component once per command. See <a href="#component-twice">Component used twice</a>.</td>
+              </tr>
+              <tr>
+                <td>Error when setting <code>max_stack_size</code> above 1 on a tool, weapon, or armor</td>
+                <td>The item is damageable</td>
+                <td>Add <code>!max_damage</code> first. See <a href="#stack-size-damageable">Stack size on damageable items</a>.</td>
+              </tr>
+              <tr>
+                <td>Component values look mixed up, e.g. <code>{id:minecraft:sharpness}</code></td>
+                <td>Unquoted <code>:</code> is parsed as a namespace separator</td>
+                <td>Quote the value or put the namespace on the key. See <a href="#colon-ambiguity">Colons in unquoted values</a>.</td>
+              </tr>
+              <tr>
+                <td>Other players see the item as a normal vanilla item</td>
+                <td>They do not have Simple Components installed</td>
+                <td>Expected. See <a href="#clients-without-mod">Clients without the mod</a>.</td>
+              </tr>
+              <tr>
+                <td><code>!max_stack_size</code> or <code>!rarity</code> does not really "unset" anything</td>
+                <td>1.20.1 has no real component system</td>
+                <td>They force <code>1</code> and <code>common</code>. See <a href="#forced-unset">Forced unset values</a>.</td>
+              </tr>
+              <tr>
+                <td><code>!custom_data</code> does nothing on its own</td>
+                <td>Only removes keys added by <code>custom_data</code> in the same component list</td>
+                <td>Expected. See <a href="#custom-data">custom_data removal</a>.</td>
+              </tr>
+              <tr>
+                <td><code>show_in_tooltip</code> has no effect</td>
+                <td>1.20.1 does not track tooltip visibility as a separate flag</td>
+                <td>Accepted but not applied. See <a href="#show-in-tooltip">show_in_tooltip</a>.</td>
+              </tr>
+              <tr>
+                <td>Another mod's <code>/give</code> features are missing, or commands conflict</td>
+                <td>Simple Components replaces the vanilla <code>/give</code> command</td>
+                <td>See <a href="#give-replacement">/give replacement conflicts</a>.</td>
+              </tr>
+              <tr>
+                <td>Works in singleplayer, but not on a server (or suggestions are missing)</td>
+                <td>Mod missing on the client or on the server</td>
+                <td>Install it on both sides. See <a href="#multiplayer">Multiplayer setup</a>.</td>
+              </tr>
+              <tr>
+                <td>The mod does not load or the game crashes on startup</td>
+                <td>Wrong Minecraft version, missing Fabric API, or too-old Java</td>
+                <td>See <a href="#not-loading">Mod not loading</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="unsupported-components">Unsupported 26.3 components</h2>
+        <p><strong>Symptom:</strong> the command is rejected because a component is unknown or not supported.</p>
+        <p>Not every 26.3 component exists in Simple Components. Components such as the following are <strong>not supported</strong>:</p>
+        <ul>
+          <li><code>fire_resistant</code></li>
+          <li><code>attribute_modifiers</code></li>
+          <li><code>tooltip_display</code></li>
+          <li><code>food</code></li>
+          <li><code>consumable</code></li>
+          <li><code>equippable</code></li>
+          <li><code>banner_layers</code></li>
+          <li><code>map_color</code></li>
+        </ul>
+        <p>Use one of the 14 <a href="syntax.html">supported components</a> instead. Errors for unsupported components are expected behavior, not a bug.</p>
+
+        <h2 id="component-twice">Component used twice</h2>
+        <p><strong>Symptom:</strong> the command is rejected because the same component appears more than once, for example <code>max_stack_size=99</code> together with <code>!max_stack_size</code>.</p>
+        <p>Each component can be used only <strong>once</strong> per command. Setting a component with <code>component=value</code> and removing the same component with <code>!component</code> in the same command is rejected.</p>
+
+        <h2 id="stack-size-damageable">Stack size on damageable items</h2>
+        <p><strong>Symptom:</strong> setting <code>max_stack_size</code> above 1 fails on a tool, weapon, or armor piece.</p>
+        <p><code>max_stack_size</code> accepts values from <code>1</code> to <code>99</code>, but it <strong>cannot be greater than 1 on a damageable item</strong>. Remove damageability first in the same command:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[max_stack_size=99, !max_damage]</code></pre>
+        </div>
+        <p>Items that are not damageable (for example a totem) can be stacked directly:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s totem_of_undying[max_stack_size=99]</code></pre>
+        </div>
+
+        <h2 id="colon-ambiguity">Colons in unquoted values</h2>
+        <p><strong>Symptom:</strong> a component value containing <code>:</code> is parsed differently than expected, for example <code>{id:minecraft:sharpness}</code> becomes key <code>id:minecraft</code> with value <code>sharpness</code>.</p>
+        <p>Unquoted values containing <code>:</code> can be ambiguous. The parser treats a <code>:</code> as part of a key (a namespace) when another <code>:</code> or <code>=</code> follows at the same level.</p>
+        <ul>
+          <li>Quote namespaced values: <code>{id:"minecraft:sharpness"}</code></li>
+          <li>Or prefer the key form: <code>{minecraft:sharpness:3}</code></li>
+          <li>In unquoted keys and values, <code>,</code>, <code>}</code>, <code>]</code>, whitespace, and <code>=</code> act as separators.</li>
+        </ul>
+        <p>Example of a safe namespaced enchantment value:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/give @s diamond_sword[enchantments={levels:{minecraft:sharpness=3}}]
+/give @s diamond_sword[enchantments={sharpness=3, unbreaking=2}]</code></pre>
+        </div>
+
+        <h2 id="clients-without-mod">Clients without the mod</h2>
+        <p><strong>Symptom:</strong> you see the custom stack size, rarity, custom name, or glint, but a player without Simple Components sees the item as a normal vanilla item.</p>
+        <p>1.20.1 has no real data component system, so components are converted to NBT. For <code>max_stack_size</code>, <code>max_damage</code>, <code>rarity</code>, <code>item_name</code>, and <code>enchantment_glint_override</code>, the item's root NBT carries a marker compound named <code>SimpleComponents</code>. Clients without the mod ignore that marker, so stack size, rarity, and similar differences only apply where the mod is installed.</p>
+
+        <h2 id="forced-unset">Forced unset values</h2>
+        <p><strong>Symptom:</strong> <code>!max_stack_size</code> leaves the item at stack size 1, and <code>!rarity</code> leaves it at <code>common</code>; they do not return the item to some previous value.</p>
+        <p>1.20.1 cannot truly "unset" these values through components, so:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Expression</th>
+                <th>1.20.1 behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>!max_stack_size</code></td>
+                <td>Forces max stack size to <code>1</code>.</td>
+              </tr>
+              <tr>
+                <td><code>!rarity</code></td>
+                <td>Forces rarity to <code>common</code>.</td>
+              </tr>
+              <tr>
+                <td>Other <code>!component</code> expressions</td>
+                <td>Delete the corresponding NBT.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="custom-data">custom_data removal</h2>
+        <p><strong>Symptom:</strong> <code>!custom_data</code> has no visible effect.</p>
+        <p><code>!custom_data</code> only removes keys added by <code>custom_data</code> in the <strong>same component list</strong>. It does not touch keys supplied by legacy <code>{NBT}</code>. Since the same component cannot appear twice in one command, <code>!custom_data</code> is effectively a no-op on its own.</p>
+
+        <h2 id="show-in-tooltip">show_in_tooltip is not applied</h2>
+        <p><strong>Symptom:</strong> <code>show_in_tooltip</code> inside <code>enchantments</code> or <code>stored_enchantments</code> is accepted, but tooltips do not change.</p>
+        <p>1.20.1 does not track tooltip visibility as a separate flag, so the option is parsed and accepted but not applied.</p>
+
+        <h2 id="give-replacement">/give replacement conflicts</h2>
+        <p><strong>Symptom:</strong> another mod's changes to <code>/give</code> stop working, or <code>/give</code> behaves unexpectedly.</p>
+        <p>Simple Components removes the vanilla <code>/give</code> node from the command tree and registers its own <code>/give</code> command. Stack splitting, inventory insertion, dropping on the ground, and feedback match vanilla 1.20.1, but other mods that modify <code>/give</code> may conflict with it.</p>
+
+        <h2 id="multiplayer">Multiplayer setup</h2>
+        <p><strong>Symptom:</strong> the command works in singleplayer but not on a server, or tab completion and argument parsing fail for clients.</p>
+        <ul>
+          <li>The mod must be installed on <strong>both the client and the server</strong>.</li>
+          <li>The client registers the custom argument type and suggestions; the server executes the command.</li>
+          <li>In singleplayer, putting the jar in <code>mods</code> is enough.</li>
+        </ul>
+
+        <h2 id="not-loading">Mod not loading</h2>
+        <ol class="steps">
+          <li>Make sure you are running <strong>Minecraft 1.20.1</strong> with <strong>Fabric Loader 0.16.14</strong>.</li>
+          <li>Make sure <strong>Fabric API <code>0.92.13+1.20.1</code></strong> is in <code>mods</code>.</li>
+          <li>Make sure <code>simplecomponents-1.0.0.jar</code> is in the <code>mods</code> folder of the instance you launched.</li>
+          <li>Check that the Gradle build used <strong>Java 17+</strong>.</li>
+          <li>Look at the game log for lines mentioning <code>simplecomponents</code> to confirm the mod loaded.</li>
+        </ol>
+        <p>This jar is for <strong>1.20.1 only</strong>; it will not load on other Minecraft versions.</p>
+
+        <h2>Still broken?</h2>
+        <p>Report the problem on the <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">issue tracker</a> and include:</p>
+        <ul>
+          <li>Minecraft version, Fabric Loader version, and Fabric API version</li>
+          <li>The exact command you ran and the error message you received</li>
+          <li>The relevant part of the game log, including any error or crash report</li>
+          <li>Whether the problem happens in singleplayer, multiplayer, or both</li>
+        </ul>
+
+        <footer class="page-footer">
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>

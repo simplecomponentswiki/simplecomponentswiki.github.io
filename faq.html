@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Simple Components Wiki</title>
+  <meta name="description" content="Frequently asked questions about Simple Components for Minecraft 1.20.1.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/simplecomponents-icon.png" alt="" width="30" height="30">
+        <span>Simple Components Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="syntax.html">Syntax</a>
+          <a href="examples.html">Examples</a>
+          <a href="errors.html">Errors &amp; Limitations</a>
+          <a href="faq.html" class="active">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>FAQ</h1>
+        <p>Short answers to common questions about Simple Components.</p>
+      </header>
+
+      <article class="article">
+        <h2>What does Simple Components do?</h2>
+        <p>It brings Minecraft 26.3's simplified item component syntax to the <code>/give</code> command on Minecraft 1.20.1, for example <code>/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]</code>.</p>
+
+        <h2>Which Minecraft versions are supported?</h2>
+        <p>Minecraft <strong>1.20.1</strong> with Fabric Loader 0.16.14 only. There is no build for other versions.</p>
+
+        <h2>Does the classic 1.20.1 syntax still work?</h2>
+        <p>Yes. Legacy <code>{NBT}</code> syntax such as <code>/give @s diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5}]}</code> keeps working. You can also place legacy <code>{NBT}</code> before <code>[...]</code>; components are applied on top of it.</p>
+
+        <h2>Does the server need the mod?</h2>
+        <p>In <strong>multiplayer</strong>, yes: install it on <strong>both the client and the server</strong>. The client registers the custom argument type and suggestions, and the server executes the command. In <strong>singleplayer</strong>, putting the jar in <code>mods</code> is enough.</p>
+
+        <h2>Which components are supported?</h2>
+        <p>14 components: <code>max_stack_size</code>, <code>max_damage</code>, <code>damage</code>, <code>unbreakable</code>, <code>enchantments</code>, <code>stored_enchantments</code>, <code>custom_name</code>, <code>item_name</code>, <code>lore</code>, <code>rarity</code>, <code>repair_cost</code>, <code>custom_data</code>, <code>enchantment_glint_override</code>, and <code>dyed_color</code>. See <a href="syntax.html">Syntax</a> for values and notes.</p>
+
+        <h2>Why is a 26.3 component like <code>food</code> or <code>equippable</code> rejected?</h2>
+        <p>Not every 26.3 component exists in 1.20.1 or is backported. Components such as <code>fire_resistant</code>, <code>attribute_modifiers</code>, <code>tooltip_display</code>, <code>food</code>, <code>consumable</code>, <code>equippable</code>, <code>banner_layers</code>, and <code>map_color</code> are not supported. See <a href="errors.html#unsupported-components">Errors &amp; Limitations</a>.</p>
+
+        <h2>Why can't I make a sword stack to 99?</h2>
+        <p>A damageable item cannot have a stack size greater than 1. Remove damageability first in the same command: <code>/give @s diamond_sword[max_stack_size=99, !max_damage]</code>.</p>
+
+        <h2>Can I use an <code>!</code> expression and a value for the same component together?</h2>
+        <p>No. Each component can be used only once per command, so <code>max_stack_size=99</code> and <code>!max_stack_size</code> together are rejected.</p>
+
+        <h2>Why do other players see my item as a normal vanilla item?</h2>
+        <p>1.20.1 has no real data component system, so components are converted to NBT. A <code>SimpleComponents</code> marker compound stores the 1.20.1 equivalents of <code>max_stack_size</code>, <code>max_damage</code>, <code>rarity</code>, <code>item_name</code>, and <code>enchantment_glint_override</code>. Clients without the mod ignore the marker.</p>
+
+        <h2>What do <code>!max_stack_size</code> and <code>!rarity</code> do?</h2>
+        <p>Because 1.20.1 cannot truly unset these values, <code>!max_stack_size</code> forces stack size <code>1</code> and <code>!rarity</code> forces <code>common</code>. Other <code>!component</code> expressions delete the corresponding NBT.</p>
+
+        <h2>Why does <code>!custom_data</code> do nothing?</h2>
+        <p>It only removes keys added by <code>custom_data</code> in the same component list and does not touch keys from legacy <code>{NBT}</code>. Since the same component cannot appear twice, <code>!custom_data</code> is effectively a no-op on its own.</p>
+
+        <h2>Why does <code>show_in_tooltip</code> have no effect?</h2>
+        <p>1.20.1 does not track tooltip visibility as a separate flag, so it is accepted but not applied.</p>
+
+        <h2>Why does <code>{id:minecraft:sharpness}</code> not parse as expected?</h2>
+        <p>Unquoted values containing <code>:</code> can be ambiguous. Quote the value (<code>{id:"minecraft:sharpness"}</code>) or use the key form (<code>{minecraft:sharpness:3}</code>). See <a href="errors.html#colon-ambiguity">Colons in unquoted values</a>.</p>
+
+        <h2>Can I use enchantment levels above 255?</h2>
+        <p>No. <code>enchantments</code> and <code>stored_enchantments</code> accept levels from 1 to 255, and unknown enchantments are rejected.</p>
+
+        <h2>Can I use Simple Components with other mods?</h2>
+        <p>It uses the mod id <code>simplecomponents</code>, so it can share a 1.20.1 <code>mods</code> folder with mods that use different ids. However, it replaces the vanilla <code>/give</code> command, so other mods that modify <code>/give</code> may conflict with it.</p>
+
+        <h2>Where is the source code?</h2>
+        <p>The source is on GitHub: <a href="https://github.com/Mrtk1/enchanter" rel="noopener">github.com/Mrtk1/enchanter</a> (in <code>components-1.20.1/</code>). The project is licensed under MIT.</p>
+
+        <h2>Something is not working</h2>
+        <p>Check <a href="errors.html">Errors &amp; Limitations</a> first. If the problem is not listed there, open an issue on the <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">issue tracker</a>.</p>
+
+        <footer class="page-footer">
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>
