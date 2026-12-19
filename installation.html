@@ -29,9 +29,9 @@
       <div class="side-group">
         <p class="side-title">Links</p>
         <nav aria-label="External links">
-          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
-          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
-          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+          <a class="ext" href="https://github.com/Mrtk1/simple-components" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/simple-components/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/simple-components/releases" rel="noopener">Releases</a>
         </nav>
       </div>
     </aside>
@@ -71,7 +71,7 @@
         <ol class="steps">
           <li>Install <strong>Fabric Loader 0.16.14</strong> for Minecraft 1.20.1.</li>
           <li>Download <strong>Fabric API <code>0.92.13+1.20.1</code></strong> and put it in <code>.minecraft/mods</code>.</li>
-          <li>Build the jar from <code>components-1.20.1/</code> (or download a release), then put <code>simplecomponents-1.0.0.jar</code> in <code>.minecraft/mods</code>.</li>
+          <li>Build the jar from the <a href="https://github.com/Mrtk1/simple-components" rel="noopener">Simple Components repository</a> (or download a release), then put <code>simplecomponents-1.0.0.jar</code> in <code>.minecraft/mods</code>.</li>
           <li>Launch the game and run a <code>/give</code> command from the <a href="examples.html">Examples</a> page.</li>
         </ol>
 
@@ -84,10 +84,11 @@
         </div>
 
         <h2>Building from source</h2>
-        <p>Run the Gradle wrapper inside the <code>components-1.20.1</code> folder:</p>
+        <p>Clone the repository and run the Gradle wrapper:</p>
         <div class="code">
           <button class="copy-btn" type="button">Copy</button>
-<pre><code>cd components-1.20.1
+<pre><code>git clone https://github.com/Mrtk1/simple-components.git
+cd simple-components
 ./gradlew.bat build
 # Output: build/libs/simplecomponents-1.0.0.jar</code></pre>
         </div>
@@ -104,7 +105,7 @@
         <p>Read <a href="syntax.html">Syntax</a> for the command format and supported components, or jump straight to <a href="examples.html">Examples</a>. If a command is rejected, check <a href="errors.html">Errors &amp; Limitations</a>.</p>
 
         <footer class="page-footer">
-          Simple Components Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+          Simple Components Wiki · <a href="https://github.com/Mrtk1/simple-components" rel="noopener">Source on GitHub</a> · MIT License
         </footer>
       </article>
     </main>
